@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 50% 45%, #fff0e8 0%, #e4bee8 35%, #8f84c8 68%, #63a4d3 100%);
+  color: #2b1f54;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.vellum-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 240, 232, 0.42) 0%,
+    rgba(229, 198, 245, 0.36) 50%,
+    rgba(162, 212, 242, 0.40) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(1.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  box-shadow:
+    0 20px 55px rgba(49, 38, 97, 0.22),
+    0 0 36px rgba(196, 181, 253, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.88);
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #b88732 0%, #e4c170 45%, #a87628 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
