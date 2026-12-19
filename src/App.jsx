@@ -10,6 +10,7 @@ import {
   Sparkles,
   Wind,
 } from 'lucide-react';
+import AsciiRoseOverlay from './components/AsciiRoseOverlay';
 import BalloonBurstOverlay from './components/BalloonBurstOverlay';
 import BigFinaleBalloon from './components/BigFinaleBalloon';
 import BirthdayStage3D from './components/BirthdayStage3D';
@@ -37,6 +38,7 @@ export default function App() {
   const [candlesLit, setCandlesLit] = useState(true);
   const [smokeActive, setSmokeActive] = useState(false);
   const [finaleBalloonPhase, setFinaleBalloonPhase] = useState('idle'); // 'idle' | 'swelling' | 'popped'
+  const [roseOpen, setRoseOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
 
   // Mic blow detector state
@@ -124,8 +126,9 @@ export default function App() {
       setFinaleBalloonPhase('popped');
     }, 1300);
 
-    // Stage 3: Open the keepsake birthday card right amidst the falling glitters
+    // Stage 3: Bloom the 3D ASCII rose & open the keepsake birthday card on top
     setTimeout(() => {
+      setRoseOpen(true);
       setCardOpen(true);
     }, 2250);
 
@@ -181,6 +184,7 @@ export default function App() {
   const triggerStep = (targetStep) => {
     setManualStepLock(true);
     setFinaleBalloonPhase('idle');
+    setRoseOpen(false);
     if (targetStep === 'cake_intro') {
       setCandlesLit(true);
       setSmokeActive(false);
@@ -213,6 +217,7 @@ export default function App() {
     setCandlesLit(true);
     setSmokeActive(false);
     setFinaleBalloonPhase('idle');
+    setRoseOpen(false);
     setCardOpen(false);
     setStep('cake_intro');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -503,10 +508,24 @@ export default function App() {
         </div>
       )}
 
+      {/* 3D Blooming ASCII Rose Finale (appears right after candles blow out) */}
+      <AsciiRoseOverlay
+        active={roseOpen}
+        showCloseButton={!cardOpen}
+        onClose={() => setRoseOpen(false)}
+      />
+
       {/* Final Heartfelt Birthday Message Card */}
       <HeartfeltMessageCard
         isOpen={cardOpen}
-        onClose={() => setCardOpen(false)}
+        onClose={() => {
+          setCardOpen(false);
+          setRoseOpen(false);
+        }}
+        onViewRose={() => {
+          setCardOpen(false);
+          setRoseOpen(true);
+        }}
         onReplay={handleReplay}
       />
     </div>

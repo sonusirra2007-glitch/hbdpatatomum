@@ -2,7 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, RotateCcw, Sparkles, X } from 'lucide-react';
 
-export default function HeartfeltMessageCard({ isOpen, onClose, onReplay }) {
+export default function HeartfeltMessageCard({ isOpen, onClose, onViewRose, onReplay }) {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -17,7 +17,7 @@ export default function HeartfeltMessageCard({ isOpen, onClose, onReplay }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: 'spring', damping: 24, stiffness: 250 }}
-            className="vellum-card relative w-full max-w-md overflow-hidden rounded-[32px] p-7 text-center"
+            className="relative w-full max-w-md overflow-hidden rounded-[32px] border border-white/75 bg-gradient-to-br from-[#FFF5FA]/90 via-[#F5E6FF]/86 to-[#E6F2FF]/88 p-7 text-center shadow-[0_24px_70px_rgba(244,63,128,0.28)] backdrop-blur-xl"
           >
             {/* Vibrant iridescent glow orbs inside the translucent glass card */}
             <div
@@ -83,6 +83,15 @@ export default function HeartfeltMessageCard({ isOpen, onClose, onReplay }) {
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Admire Cake</span>
               </button>
+              {onViewRose && (
+                <button
+                  type="button"
+                  onClick={onViewRose}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-pink-200/70 bg-gradient-to-r from-rose-500/80 to-pink-500/80 px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_22px_rgba(244,63,94,0.35)] backdrop-blur-md transition hover:opacity-95"
+                >
+                  <span>Watch Full Blooming Rose 🌹</span>
+                </button>
+              )}
             </div>
           </motion.div>
         </motion.div>
