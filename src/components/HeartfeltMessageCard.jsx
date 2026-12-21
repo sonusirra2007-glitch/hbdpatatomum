@@ -2,7 +2,13 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, RotateCcw, Sparkles, X } from 'lucide-react';
 
-export default function HeartfeltMessageCard({ isOpen, onClose, onViewRose, onReplay }) {
+export default function HeartfeltMessageCard({
+  isOpen,
+  onClose,
+  onViewRose,
+  onViewLilies,
+  onReplay,
+}) {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -83,6 +89,15 @@ export default function HeartfeltMessageCard({ isOpen, onClose, onViewRose, onRe
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Admire Cake</span>
               </button>
+              {onViewLilies && (
+                <button
+                  type="button"
+                  onClick={onViewLilies}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-purple-200/75 bg-gradient-to-r from-violet-500/85 via-fuchsia-500/85 to-amber-400/85 px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_22px_rgba(168,85,247,0.35)] backdrop-blur-md transition hover:opacity-95"
+                >
+                  <span>Watch Lilies &amp; Fireworks 🤍🎆</span>
+                </button>
+              )}
               {onViewRose && (
                 <button
                   type="button"

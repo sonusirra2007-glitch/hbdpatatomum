@@ -10,6 +10,7 @@ import {
   Sparkles,
   Wind,
 } from 'lucide-react';
+import AsciiLiliesFireworksOverlay from './components/AsciiLiliesFireworksOverlay';
 import AsciiRoseOverlay from './components/AsciiRoseOverlay';
 import BalloonBurstOverlay from './components/BalloonBurstOverlay';
 import BigFinaleBalloon from './components/BigFinaleBalloon';
@@ -39,6 +40,7 @@ export default function App() {
   const [smokeActive, setSmokeActive] = useState(false);
   const [finaleBalloonPhase, setFinaleBalloonPhase] = useState('idle'); // 'idle' | 'swelling' | 'popped'
   const [roseOpen, setRoseOpen] = useState(false);
+  const [liliesOpen, setLiliesOpen] = useState(false);
   const [cardOpen, setCardOpen] = useState(false);
 
   // Mic blow detector state
@@ -126,9 +128,10 @@ export default function App() {
       setFinaleBalloonPhase('popped');
     }, 1300);
 
-    // Stage 3: Bloom the 3D ASCII rose & open the keepsake birthday card on top
+    // Stage 3: Bloom the 3D ASCII lilies + colorful fireworks & open the keepsake birthday card on top
     setTimeout(() => {
-      setRoseOpen(true);
+      setRoseOpen(false);
+      setLiliesOpen(true);
       setCardOpen(true);
     }, 2250);
 
@@ -185,6 +188,7 @@ export default function App() {
     setManualStepLock(true);
     setFinaleBalloonPhase('idle');
     setRoseOpen(false);
+    setLiliesOpen(false);
     if (targetStep === 'cake_intro') {
       setCandlesLit(true);
       setSmokeActive(false);
@@ -218,6 +222,7 @@ export default function App() {
     setSmokeActive(false);
     setFinaleBalloonPhase('idle');
     setRoseOpen(false);
+    setLiliesOpen(false);
     setCardOpen(false);
     setStep('cake_intro');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -508,7 +513,14 @@ export default function App() {
         </div>
       )}
 
-      {/* 3D Blooming ASCII Rose Finale (appears right after candles blow out) */}
+      {/* 3D Blooming ASCII Lilies & Colorful Fireworks Finale */}
+      <AsciiLiliesFireworksOverlay
+        active={liliesOpen}
+        showCloseButton={!cardOpen}
+        onClose={() => setLiliesOpen(false)}
+      />
+
+      {/* 3D Blooming ASCII Rose Finale (still accessible from birthday card) */}
       <AsciiRoseOverlay
         active={roseOpen}
         showCloseButton={!cardOpen}
@@ -521,9 +533,16 @@ export default function App() {
         onClose={() => {
           setCardOpen(false);
           setRoseOpen(false);
+          setLiliesOpen(false);
+        }}
+        onViewLilies={() => {
+          setCardOpen(false);
+          setRoseOpen(false);
+          setLiliesOpen(true);
         }}
         onViewRose={() => {
           setCardOpen(false);
+          setLiliesOpen(false);
           setRoseOpen(true);
         }}
         onReplay={handleReplay}
